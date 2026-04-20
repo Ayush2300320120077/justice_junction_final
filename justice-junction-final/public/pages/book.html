@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book Consultation — Justice Junction 24/7</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.book-wrap{max-width:700px;margin:0 auto;padding:2rem 5vw 4rem;}
+.book-header{margin-bottom:2rem;}
+.book-header h1{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:0.3rem;}
+.lawyer-summary{background:var(--cream-2);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.ls-name{font-weight:700;font-size:1rem;}
+.ls-fee{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--burgundy);}
+.ls-fee span{font-family:'Nunito',sans-serif;font-size:0.78rem;color:var(--text-muted);font-weight:400;}
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem;margin-top:0.5rem;}
+.slot{padding:0.5rem;border:1.5px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;font-size:0.82rem;font-weight:600;transition:all 0.2s;background:#fff;}
+.slot:hover,.slot.selected{background:var(--burgundy);color:#fff;border-color:var(--burgundy);}
+.confirm-box{background:var(--cream-2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-top:1.5rem;}
+.confirm-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;}
+.confirm-row:last-child{border-bottom:none;font-weight:700;font-size:1rem;}
+.confirm-row span:last-child{color:var(--burgundy);}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><div class="logo-icon">⚖</div><div class="logo-text">Justice Junction<span>24/7</span></div></a>
+    <ul class="nav-links"><li><a href="/pages/search.html">← Back to Search</a></li></ul>
+    <div class="nav-actions"><a href="/pages/dashboard.html" class="btn-outline">Dashboard</a></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="book-wrap">
+    <div class="book-header">
+      <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:0.3rem;">⚖ Justice Junction 24/7</p>
+      <h1>Book Your Consultation</h1>
+      <p style="color:var(--text-muted);">All prices are final and transparent — no hidden charges.</p>
+    </div>
+
+    <div class="lawyer-summary">
+      <div>
+        <div class="ls-name" id="lawyer-name">Loading...</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Verified Advocate</div>
+      </div>
+      <div class="ls-fee" id="lawyer-fee">₹—<span>/session</span></div>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label>Type of Legal Issue</label>
+        <select id="case-type">
+          <option value="">Select your issue</option>
+          <option>Criminal Defence</option><option>Family Law / Divorce</option>
+          <option>Property Dispute</option><option>Corporate / Business</option>
+          <option>Consumer Rights</option><option>Labour / Employment</option>
+          <option>Civil Dispute</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Brief Description of Your Case</label>
+        <textarea id="case-desc" rows="4" placeholder="Describe your situation briefly — this stays confidential between you and your lawyer."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" id="book-date" min="">
+      </div>
+      <div class="form-group">
+        <label>Preferred Time Slot</label>
+        <div class="time-slots">
+          <div class="slot" onclick="selectSlot(this,'09:00 AM')">9:00 AM</div>
+          <div class="slot" onclick="selectSlot(this,'11:00 AM')">11:00 AM</div>
+          <div class="slot" onclick="selectSlot(this,'12:00 PM')">12:00 PM</div>
+          <div class="slot" onclick="selectSlot(this,'02:00 PM')">2:00 PM</div>
+          <div class="slot" onclick="selectSlot(this,'04:00 PM')">4:00 PM</div>
+          <div class="slot" onclick="selectSlot(this,'05:00 PM')">5:00 PM</div>
+          <div class="slot" onclick="selectSlot(this,'07:00 PM')">7:00 PM</div>
+          <div class="slot" onclick="selectSlot(this,'08:00 PM')">8:00 PM</div>
+        </div>
+        <input type="hidden" id="book-time">
+      </div>
+
+      <div class="confirm-box">
+        <div class="confirm-row"><span>Consultation Fee</span><span id="conf-fee">₹—</span></div>
+        <div class="confirm-row"><span>Platform Fee</span><span>₹0 (Free)</span></div>
+        <div class="confirm-row"><span>Total Payable</span><span id="conf-total">₹—</span></div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;padding:0.9rem;margin-top:1.5rem;font-size:1rem;" onclick="confirmBooking()">
+        Confirm Booking →
+      </button>
+      <p style="text-align:center;margin-top:0.8rem;font-size:0.78rem;color:var(--text-muted);">🔒 Your information is 100% confidential</p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const lawyerId = params.get('lawyerId');
+const lawyerName = params.get('lawyerName');
+const fee = parseInt(params.get('fee')) || 0;
+let selectedTime = '';
+
+if (!getToken()) window.location.href = '/pages/login.html';
+if (!lawyerId) window.location.href = '/pages/search.html';
+
+document.getElementById('lawyer-name').textContent = lawyerName || 'Unknown';
+document.getElementById('lawyer-fee').innerHTML = `₹${fee.toLocaleString()}<span>/session</span>`;
+document.getElementById('conf-fee').textContent = `₹${fee.toLocaleString()}`;
+document.getElementById('conf-total').textContent = `₹${fee.toLocaleString()}`;
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('book-date').min = today;
+document.getElementById('book-date').value = today;
+
+function selectSlot(el, time) {
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = time;
+  document.getElementById('book-time').value = time;
+}
+
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+async function confirmBooking() {
+  const caseType = document.getElementById('case-type').value;
+  const description = document.getElementById('case-desc').value;
+  const scheduledDate = document.getElementById('book-date').value;
+  const scheduledTime = selectedTime;
+
+  if (!caseType) { showToast('Please select a case type', 'error'); return; }
+  if (!scheduledDate) { showToast('Please select a date', 'error'); return; }
+  if (!scheduledTime) { showToast('Please select a time slot', 'error'); return; }
+
+  try {
+    const data = await API.createBooking({ lawyerId, caseType, description, scheduledDate, scheduledTime });
+    showToast('Booking confirmed! 🎉');
+    setTimeout(() => window.location.href = '/pages/dashboard.html', 1800);
+  } catch (err) { showToast(err.message, 'error'); }
+}
+</script>
+</body>
+</html>

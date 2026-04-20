@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justice Junction 24/7 — Find Your Lawyer Today</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.hero{padding:9rem 5vw 5rem;background:linear-gradient(150deg,var(--cream) 0%,var(--cream-2) 60%,#EDD9C0 100%);position:relative;overflow:hidden;}
+.hero::before{content:'⚖';position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-size:28rem;opacity:0.035;line-height:1;pointer-events:none;color:var(--burgundy);}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(123,29,46,0.08);border:1px solid rgba(123,29,46,0.15);border-radius:50px;padding:0.35rem 1rem;font-size:0.78rem;font-weight:600;color:var(--burgundy);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:700;line-height:1.12;max-width:680px;margin-bottom:1.2rem;}
+.hero h1 em{font-style:italic;color:var(--burgundy);}
+.hero-sub{font-size:1.05rem;color:var(--text-muted);max-width:520px;margin-bottom:2.5rem;}
+.search-box{background:#fff;border-radius:14px;box-shadow:0 12px 48px rgba(123,29,46,0.15);padding:1.2rem;max-width:680px;border:1px solid var(--border);}
+.search-row{display:grid;grid-template-columns:1fr 1fr auto;gap:0.8rem;align-items:end;}
+.sf label{font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:0.3rem;}
+.sf select,.sf input{width:100%;padding:0.65rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;color:var(--text);font-family:'Nunito',sans-serif;outline:none;}
+.sf select:focus,.sf input:focus{border-color:var(--burgundy);}
+.search-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.9rem;}
+.stag{padding:0.28rem 0.8rem;background:var(--cream-2);border:1px solid var(--border);border-radius:50px;font-size:0.78rem;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.stag:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy);}
+.hero-trust{display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:0.5rem;font-size:0.83rem;color:var(--text-muted);font-weight:500;}
+.stats-bar{background:var(--burgundy);padding:2.5rem 5vw;}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;max-width:1100px;margin:0 auto;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#fff;line-height:1;}
+.stat-num span{color:#E8B55A;}
+.stat-label{font-size:0.8rem;color:rgba(255,255,255,0.65);margin-top:0.3rem;font-weight:500;}
+section.padded{padding:6rem 5vw;}
+.section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.8rem;}
+.section-label::before{content:'';width:1.5rem;height:2px;background:var(--gold);border-radius:2px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:700;line-height:1.18;margin-bottom:1rem;}
+.section-title em{font-style:italic;color:var(--burgundy);}
+.section-sub{color:var(--text-muted);max-width:500px;font-size:0.95rem;}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3.5rem;}
+.step-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;transition:transform 0.3s,box-shadow 0.3s;}
+.step-card:hover{transform:translateY(-4px);box-shadow:0 4px 24px rgba(123,29,46,0.10);}
+.step-num-badge{width:44px;height:44px;background:var(--burgundy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:1.2rem;}
+.step-card h3{font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;}
+.step-card p{font-size:0.86rem;color:var(--text-muted);line-height:1.65;}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3.5rem;}
+.feature-list{display:flex;flex-direction:column;gap:1.4rem;}
+.feature-item{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;border-radius:12px;transition:background 0.2s;}
+.feature-item:hover{background:#fff;}
+.feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.fi-red{background:rgba(123,29,46,0.10);}
+.fi-gold{background:rgba(201,148,58,0.12);}
+.fi-green{background:rgba(45,122,79,0.10);}
+.fi-blue{background:rgba(37,99,235,0.08);}
+.feature-item h4{font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;}
+.feature-item p{font-size:0.84rem;color:var(--text-muted);line-height:1.6;}
+.features-visual{background:var(--burgundy);border-radius:20px;padding:2rem;position:relative;overflow:hidden;}
+.features-visual::before{content:'⚖';position:absolute;bottom:-2rem;right:-1rem;font-size:12rem;opacity:0.07;line-height:1;}
+.price-card{background:#fff;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;}
+.price-card:last-child{margin-bottom:0;}
+.pc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;}
+.pc-name{font-weight:700;font-size:0.9rem;}
+.pc-badge{padding:0.2rem 0.7rem;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;}
+.badge-senior{background:rgba(201,148,58,0.12);color:var(--gold);}
+.badge-mid{background:rgba(45,122,79,0.1);color:var(--green);}
+.badge-junior{background:rgba(123,29,46,0.08);color:var(--burgundy);}
+.pc-price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--burgundy);}
+.pc-price span{font-size:0.8rem;font-weight:400;color:var(--text-muted);font-family:'Nunito',sans-serif;}
+.pc-bar{height:4px;background:var(--cream-2);border-radius:2px;margin-top:0.8rem;overflow:hidden;}
+.pc-bar-fill{height:100%;border-radius:2px;background:var(--burgundy);}
+.visual-label{font-size:0.72rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;font-weight:600;}
+.lawyers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.lawyer-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.lawyer-card:hover{transform:translateY(-5px);box-shadow:0 12px 48px rgba(123,29,46,0.15);}
+.lawyer-top{padding:1.5rem;display:flex;gap:1rem;}
+.lawyer-avatar{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;flex-shrink:0;}
+.lawyer-footer{padding:1.2rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.price-amount{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--burgundy);line-height:1;}
+.price-unit{font-size:0.72rem;color:var(--text-muted);}
+.lawyer-tag{padding:0.25rem 0.7rem;background:#fff;border:1px solid var(--border);border-radius:50px;font-size:0.72rem;color:var(--text-muted);}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.8rem;}
+.testi-stars{color:var(--gold);font-size:0.9rem;margin-bottom:1rem;letter-spacing:2px;}
+.testi-card blockquote{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;line-height:1.65;color:var(--text);margin-bottom:1.3rem;}
+.testi-author{display:flex;align-items:center;gap:0.8rem;border-top:1px solid var(--border);padding-top:1rem;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:rgba(123,29,46,0.10);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--burgundy);}
+.cta-banner{background:var(--burgundy);padding:6rem 5vw;text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'⚖';position:absolute;left:-3rem;bottom:-3rem;font-size:20rem;opacity:0.05;line-height:1;}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:#fff;margin-bottom:1rem;line-height:1.15;}
+.cta-banner h2 em{font-style:italic;color:#E8B55A;}
+.cta-banner p{color:rgba(255,255,255,0.7);max-width:440px;margin:0 auto 2.5rem;}
+.cta-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.btn-white{padding:0.8rem 2rem;background:#fff;color:var(--burgundy);border:none;border-radius:8px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:none;}
+.btn-outline-white{padding:0.8rem 2rem;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);border-radius:8px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:600;text-decoration:none;}
+footer{background:var(--text);color:rgba(255,255,255,0.7);padding:4rem 5vw 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-col h4{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#fff;margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col a{font-size:0.84rem;color:rgba(255,255,255,0.55);transition:color 0.2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:0.78rem;}
+.marquee-wrap{background:#F5EDE0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:marquee 28s linear infinite;}
+.marquee-inner span{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin:0 2rem;}
+.marquee-inner .dot{color:var(--gold);margin:0 0.5rem;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){.features-grid{grid-template-columns:1fr;}.features-visual{display:none;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.nav-links{display:none;}.search-row{grid-template-columns:1fr;}.stats-inner{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><div class="logo-icon">⚖</div><div class="logo-text">Justice Junction<span>24 / 7</span></div></a>
+    <ul class="nav-links">
+      <li><a href="/pages/search.html">Find Lawyers</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions" id="nav-actions">
+      <a href="/pages/login.html" class="btn-outline">Login</a>
+      <a href="/pages/login.html" class="btn-primary">Register Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🟢 Lawyers Available Right Now</div>
+  <h1>Find Your <em>Perfect Lawyer</em> — Know the Price <em>Before</em> You Begin.</h1>
+  <p class="hero-sub">Justice Junction connects you with verified, expert lawyers near you. Book a virtual consultation, get real-time case updates, and always know the cost upfront.</p>
+  <div class="search-box">
+    <div class="search-row">
+      <div class="sf"><label>Legal Issue</label>
+        <select id="h-spec">
+          <option value="">Select practice area</option>
+          <option>Criminal Defence</option><option>Family Law</option>
+          <option>Property Law</option><option>Corporate Law</option>
+          <option>Consumer Rights</option><option>Labour Law</option>
+        </select>
+      </div>
+      <div class="sf"><label>Your City</label><input type="text" id="h-city" placeholder="e.g. Delhi, Mumbai..."></div>
+      <button class="btn-primary" onclick="goSearch()" style="padding:0.7rem 1.5rem;">Search →</button>
+    </div>
+    <div class="search-tags">
+      <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">Popular:</span>
+      <span class="stag" onclick="quickSearch('Criminal Defence')">Criminal</span>
+      <span class="stag" onclick="quickSearch('Family Law')">Divorce</span>
+      <span class="stag" onclick="quickSearch('Property Law')">Property</span>
+      <span class="stag" onclick="quickSearch('Corporate Law')">Business</span>
+    </div>
+  </div>
+  <div class="hero-trust">
+    <div class="ti">✅ Verified Lawyers</div>
+    <div class="ti">💰 Price Transparent</div>
+    <div class="ti">📹 Virtual Consultations</div>
+    <div class="ti">🔒 100% Confidential</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal"><div class="stat-num">2,<span>400</span>+</div><div class="stat-label">Verified Lawyers</div></div>
+    <div class="reveal"><div class="stat-num"><span>98</span>%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="reveal"><div class="stat-num">50,<span>000</span>+</div><div class="stat-label">Cases Handled</div></div>
+    <div class="reveal"><div class="stat-num"><span>24</span>/7</div><div class="stat-label">Always Available</div></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap"><div class="marquee-inner">
+  <span>Strategy</span><span class="dot">·</span><span>Criminal Defence</span><span class="dot">·</span>
+  <span>Family Law</span><span class="dot">·</span><span>Property</span><span class="dot">·</span>
+  <span>Corporate</span><span class="dot">·</span><span>Consumer Rights</span><span class="dot">·</span>
+  <span>Labour Law</span><span class="dot">·</span><span>Virtual Consultations</span><span class="dot">·</span>
+  <span>Strategy</span><span class="dot">·</span><span>Criminal Defence</span><span class="dot">·</span>
+  <span>Family Law</span><span class="dot">·</span><span>Property</span><span class="dot">·</span>
+  <span>Corporate</span><span class="dot">·</span><span>Consumer Rights</span><span class="dot">·</span>
+  <span>Labour Law</span><span class="dot">·</span><span>Virtual Consultations</span><span class="dot">·</span>
+</div></div>
+
+<!-- HOW IT WORKS -->
+<section class="padded" id="how" style="background:#fff;">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">Get legal help in <em>4 easy steps.</em></h2>
+  <div class="steps-grid">
+    <div class="step-card reveal"><div class="step-num-badge">1</div><h3>Search by Location</h3><p>Enter your city and legal issue. All verified lawyers near you appear instantly with full profiles.</p></div>
+    <div class="step-card reveal"><div class="step-num-badge">2</div><h3>Compare & Choose</h3><p>View experience, ratings, and — most importantly — transparent fees. Know the price before you decide.</p></div>
+    <div class="step-card reveal"><div class="step-num-badge">3</div><h3>Book a Consultation</h3><p>Pick your preferred date and time. Meet your lawyer via secure video call from anywhere.</p></div>
+    <div class="step-card reveal"><div class="step-num-badge">4</div><h3>Track Your Case</h3><p>Lawyers post real-time updates on our platform. Stay informed at every stage without chasing calls.</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="padded" style="background:var(--cream);">
+  <div class="features-grid">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title reveal">The platform built around <em>your rights.</em></h2>
+      <div class="feature-list" style="margin-top:2rem;">
+        <div class="feature-item reveal"><div class="feature-icon fi-gold">💰</div><div><h4>100% Price Transparency</h4><p>Every lawyer's fee is displayed upfront. No hidden charges, no surprises. Fixed by experience level.</p></div></div>
+        <div class="feature-item reveal"><div class="feature-icon fi-red">📹</div><div><h4>Virtual Consultations</h4><p>Consult from home via secure encrypted video calls. Available 24/7 including weekends.</p></div></div>
+        <div class="feature-item reveal"><div class="feature-icon fi-green">📋</div><div><h4>Live Case Updates</h4><p>Lawyers update your case directly on the platform. Always know what's happening in real time.</p></div></div>
+        <div class="feature-item reveal"><div class="feature-icon fi-blue">📍</div><div><h4>Location-Based Search</h4><p>Find verified lawyers in your city. Filter by area, experience, language and price.</p></div></div>
+      </div>
+    </div>
+    <div class="features-visual">
+      <div class="visual-label">Transparent Pricing Preview</div>
+      <div class="price-card"><div class="pc-header"><div class="pc-name">Adv. Priya Sharma</div><div class="pc-badge badge-senior">Senior · 15 yrs</div></div><div class="pc-price">₹4,500 <span>/ consultation</span></div><div class="pc-bar"><div class="pc-bar-fill" style="width:90%;background:#E8B55A;"></div></div></div>
+      <div class="price-card"><div class="pc-header"><div class="pc-name">Adv. Rahul Mehta</div><div class="pc-badge badge-mid">Mid · 7 yrs</div></div><div class="pc-price">₹2,200 <span>/ consultation</span></div><div class="pc-bar"><div class="pc-bar-fill" style="width:60%;background:#2D7A4F;"></div></div></div>
+      <div class="price-card"><div class="pc-header"><div class="pc-name">Adv. Sneha Joshi</div><div class="pc-badge badge-junior">Junior · 2 yrs</div></div><div class="pc-price">₹800 <span>/ consultation</span></div><div class="pc-bar"><div class="pc-bar-fill" style="width:25%;"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="padded" id="pricing" style="background:#fff;">
+  <div class="section-label">Transparent Pricing</div>
+  <h2 class="section-title reveal">Know the cost <em>before you commit.</em></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem;">
+    <div class="step-card reveal" style="background:var(--cream);">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">🌱</div>
+      <div style="font-weight:700;">Junior Advocate</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">1–4 years experience</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--burgundy);">₹500–₹1,500</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);">per session</div>
+    </div>
+    <div class="step-card reveal" style="border-color:var(--burgundy);border-width:2px;">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">⚖️</div>
+      <div style="font-weight:700;">Mid-Level Advocate</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">5–12 years · Most Booked</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--burgundy);">₹1,500–₹4,000</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);">per session</div>
+    </div>
+    <div class="step-card reveal" style="background:var(--cream);">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">🏆</div>
+      <div style="font-weight:700;">Senior Advocate</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">13+ years experience</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--burgundy);">₹4,000–₹10,000</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);">per session</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="/pages/search.html" class="btn-primary" style="font-size:1rem;padding:0.9rem 2.5rem;">Find Your Lawyer Now →</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="padded" style="background:var(--cream-2);">
+  <div style="text-align:center;"><div class="section-label" style="justify-content:center;">Client Stories</div>
+  <h2 class="section-title reveal" style="max-width:100%;text-align:center;">Thousands trust <em>Justice Junction.</em></h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;">
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><blockquote>"Found a criminal defence lawyer in 10 minutes. The price was shown upfront — no surprises. The case updates feature saved me so much anxiety."</blockquote><div class="testi-author"><div class="testi-avatar">RG</div><div><div style="font-weight:700;font-size:0.85rem;">Rohit Gupta</div><div style="font-size:0.75rem;color:var(--text-muted);">Client · Delhi</div></div></div></div>
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><blockquote>"Going through a difficult divorce, I needed help fast. Justice Junction connected me with an amazing lawyer — I always knew the cost beforehand."</blockquote><div class="testi-author"><div class="testi-avatar">AP</div><div><div style="font-weight:700;font-size:0.85rem;">Anjali Patel</div><div style="font-size:0.75rem;color:var(--text-muted);">Client · Mumbai</div></div></div></div>
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><blockquote>"As a registered lawyer, this platform brought me quality clients. The transparent pricing actually helped clients trust me before even speaking to me."</blockquote><div class="testi-author"><div class="testi-avatar">SK</div><div><div style="font-weight:700;font-size:0.85rem;">Adv. Suresh Kumar</div><div style="font-size:0.75rem;color:var(--text-muted);">Lawyer · Bangalore</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Justice is just a <em>click away.</em></h2>
+  <p>Join thousands of clients and lawyers already on Justice Junction 24/7. Free to register. Always transparent.</p>
+  <div class="cta-actions">
+    <a href="/pages/search.html" class="btn-white">Find a Lawyer Now</a>
+    <a href="/pages/login.html" class="btn-outline-white">Register as a Lawyer</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="/" class="logo" style="margin-bottom:1rem;display:flex;"><div class="logo-icon">⚖</div><div class="logo-text" style="color:#fff;">Justice Junction<span>24/7</span></div></a><p style="font-size:0.84rem;margin-top:0.8rem;max-width:240px;">Connecting clients with verified legal experts — transparently, affordably, and 24/7.</p></div>
+    <div class="footer-col"><h4>Platform</h4><ul><li><a href="/pages/search.html">Find a Lawyer</a></li><li><a href="/pages/login.html">Virtual Consultation</a></li><li><a href="/pages/dashboard.html">Case Tracking</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div class="footer-col"><h4>Practice Areas</h4><ul><li><a href="/pages/search.html?specialization=Criminal Defence">Criminal Defence</a></li><li><a href="/pages/search.html?specialization=Family Law">Family & Divorce</a></li><li><a href="/pages/search.html?specialization=Property Law">Property Law</a></li><li><a href="/pages/search.html?specialization=Corporate Law">Corporate Law</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="/pages/login.html">Register as Lawyer</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Justice Junction 24/7. All rights reserved.</p><span style="font-size:0.75rem;color:#E8B55A;font-weight:600;">⚖ Verified · Transparent · 24/7</span></div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script>
+function goSearch() {
+  const spec = document.getElementById('h-spec').value;
+  const city = document.getElementById('h-city').value;
+  const p = new URLSearchParams();
+  if (spec) p.set('specialization', spec);
+  if (city) p.set('city', city);
+  window.location.href = '/pages/search.html' + (p.toString() ? '?' + p : '');
+}
+function quickSearch(spec) {
+  window.location.href = '/pages/search.html?specialization=' + encodeURIComponent(spec);
+}
+const user = getUser();
+if (user) {
+  document.getElementById('nav-actions').innerHTML =
+    `<a href="/pages/dashboard.html" class="btn-outline">Dashboard</a>
+     <button class="btn-primary" onclick="clearAuth();location.reload()">Logout</button>`;
+}
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),i*80); obs.unobserve(e.target); }
+  });
+}, {threshold:0.1});
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

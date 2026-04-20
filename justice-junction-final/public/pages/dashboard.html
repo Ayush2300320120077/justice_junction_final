@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Justice Junction 24/7</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.dash-wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px);}
+.sidebar{background:#fff;border-right:1px solid var(--border);padding:2rem 1.2rem;}
+.sidebar-user{text-align:center;padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;}
+.user-avatar{width:60px;height:60px;border-radius:50%;background:var(--burgundy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin:0 auto 0.7rem;}
+.user-name{font-weight:700;font-size:0.95rem;}
+.user-role{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;}
+.sidebar-nav{display:flex;flex-direction:column;gap:0.3rem;}
+.sidebar-link{display:flex;align-items:center;gap:0.7rem;padding:0.7rem 1rem;border-radius:10px;font-size:0.88rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;border:none;background:none;width:100%;text-align:left;font-family:'Nunito',sans-serif;}
+.sidebar-link:hover{background:var(--cream);color:var(--text);}
+.sidebar-link.active{background:rgba(123,29,46,0.08);color:var(--burgundy);}
+.sidebar-link .icon{font-size:1rem;width:20px;text-align:center;}
+.sidebar-link .logout{color:#B91C1C;}
+.main-content{padding:2.5rem;background:var(--cream);}
+.dash-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;margin-bottom:0.3rem;}
+.dash-sub{color:var(--text-muted);font-size:0.88rem;margin-bottom:2rem;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.2rem;}
+.stat-card .s-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--burgundy);line-height:1;}
+.stat-card .s-label{font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;font-weight:600;}
+.section-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem;}
+.section-card h3{font-weight:700;font-size:1rem;margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;}
+.booking-item{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--border);}
+.booking-item:last-child{border-bottom:none;padding-bottom:0;}
+.bi-icon{width:40px;height:40px;border-radius:10px;background:rgba(123,29,46,0.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.bi-info{flex:1;}
+.bi-name{font-weight:700;font-size:0.9rem;}
+.bi-meta{font-size:0.78rem;color:var(--text-muted);margin-top:0.1rem;}
+.bi-status{padding:0.2rem 0.7rem;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;}
+.status-pending{background:rgba(201,148,58,0.12);color:var(--gold);}
+.status-confirmed{background:rgba(45,122,79,0.1);color:var(--green);}
+.status-completed{background:rgba(123,29,46,0.08);color:var(--burgundy);}
+.status-cancelled{background:#FEE2E2;color:#B91C1C;}
+.update-timeline{display:flex;flex-direction:column;gap:0;}
+.ut-item{display:flex;gap:0.8rem;padding:0.8rem 0;position:relative;}
+.ut-item::before{content:'';position:absolute;left:11px;top:32px;bottom:0;width:1px;background:var(--border);}
+.ut-item:last-child::before{display:none;}
+.ut-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:0.6rem;font-weight:700;}
+.ut-done .ut-dot{background:var(--green);border-color:var(--green);color:#fff;}
+.ut-active .ut-dot{background:var(--burgundy);border-color:var(--burgundy);color:#fff;}
+.ut-title{font-size:0.88rem;font-weight:700;}
+.ut-desc{font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;}
+.ut-time{font-size:0.72rem;color:var(--text-light);margin-top:0.1rem;}
+.tab-section{display:none;}
+.tab-section.active{display:block;}
+.empty-state{text-align:center;padding:3rem;color:var(--text-muted);}
+.empty-state .e-icon{font-size:2.5rem;margin-bottom:0.8rem;}
+
+/* Lawyer post update form */
+.update-form{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.5rem;}
+.update-form h4{font-weight:700;margin-bottom:1rem;font-size:0.9rem;}
+
+@media(max-width:768px){
+  .dash-wrap{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .main-content{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><div class="logo-icon">⚖</div><div class="logo-text">Justice Junction<span>24/7</span></div></a>
+    <ul class="nav-links">
+      <li><a href="/pages/search.html">Find Lawyers</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="dash-wrap">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sb-avatar">?</div>
+        <div class="user-name" id="sb-name">Loading...</div>
+        <div class="user-role" id="sb-role">—</div>
+      </div>
+      <div class="sidebar-nav" id="sidebar-nav"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <div class="dash-title" id="dash-greeting">Welcome back!</div>
+      <div class="dash-sub" id="dash-sub">Here's what's happening with your account.</div>
+
+      <!-- STATS -->
+      <div class="stats-row" id="stats-row"></div>
+
+      <!-- CLIENT TABS -->
+      <div id="client-dash">
+        <div class="tab-section active" id="tab-bookings">
+          <div class="section-card">
+            <h3>My Bookings <a href="/pages/search.html" class="btn-primary" style="font-size:0.78rem;padding:0.35rem 0.9rem;">+ New Booking</a></h3>
+            <div id="bookings-list"><div class="spinner"></div></div>
+          </div>
+        </div>
+        <div class="tab-section" id="tab-updates">
+          <div class="section-card">
+            <h3>My Case Updates</h3>
+            <div id="updates-list"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAWYER TABS -->
+      <div id="lawyer-dash" style="display:none;">
+        <div class="tab-section active" id="ltab-bookings">
+          <div class="section-card">
+            <h3>Client Bookings</h3>
+            <div id="lawyer-bookings-list"><div class="spinner"></div></div>
+          </div>
+        </div>
+        <div class="tab-section" id="ltab-post">
+          <div class="section-card">
+            <h3>Post Case Update</h3>
+            <div class="update-form">
+              <div class="form-group">
+                <label>Select Booking / Case</label>
+                <select id="update-booking-id"><option value="">— Select a booking —</option></select>
+              </div>
+              <div class="form-group"><label>Update Title</label><input type="text" id="update-title" placeholder="e.g. Documents Filed with Court"></div>
+              <div class="form-group"><label>Details</label><textarea id="update-desc" rows="3" placeholder="Describe what happened in the case today..."></textarea></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Stage</label>
+                  <select id="update-stage">
+                    <option value="consultation">Consultation</option>
+                    <option value="filing">Filing</option>
+                    <option value="hearing">Hearing</option>
+                    <option value="judgment">Judgment</option>
+                    <option value="appeal">Appeal</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select id="update-status">
+                    <option value="done">Done</option>
+                    <option value="active">Active / Current</option>
+                    <option value="pending">Pending</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group"><label>Next Hearing Date (optional)</label><input type="date" id="update-hearing"></div>
+              <button class="btn-primary" onclick="postCaseUpdate()">Post Update →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+if (!getToken()) window.location.href = '/pages/login.html';
+
+const user = getUser();
+let allBookings = [];
+
+function initials(name) {
+  return (name || '?').split(' ').slice(0,2).map(p=>p[0]).join('').toUpperCase();
+}
+
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function statusBadge(s) {
+  return `<span class="bi-status status-${s}">${s}</span>`;
+}
+
+function showTab(id, allIds) {
+  allIds.forEach(i => {
+    document.getElementById(i).classList.toggle('active', i === id);
+  });
+}
+
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+function doLogout() {
+  clearAuth();
+  window.location.href = '/';
+}
+
+// CLIENT SIDEBAR
+function clientSidebar() {
+  document.getElementById('sidebar-nav').innerHTML = `
+    <button class="sidebar-link active" onclick="showTab('tab-bookings',['tab-bookings','tab-updates']);setSidebarActive(this)">
+      <span class="icon">📋</span> My Bookings
+    </button>
+    <button class="sidebar-link" onclick="showTab('tab-updates',['tab-bookings','tab-updates']);loadMyUpdates();setSidebarActive(this)">
+      <span class="icon">📡</span> Case Updates
+    </button>
+    <a href="/pages/search.html" class="sidebar-link">
+      <span class="icon">🔍</span> Find Lawyers
+    </a>
+    <button class="sidebar-link" onclick="doLogout()" style="color:#B91C1C;">
+      <span class="icon">🚪</span> Logout
+    </button>`;
+}
+
+// LAWYER SIDEBAR
+function lawyerSidebar() {
+  document.getElementById('sidebar-nav').innerHTML = `
+    <button class="sidebar-link active" onclick="showTab('ltab-bookings',['ltab-bookings','ltab-post']);setSidebarActive(this)">
+      <span class="icon">📋</span> Client Bookings
+    </button>
+    <button class="sidebar-link" onclick="showTab('ltab-post',['ltab-bookings','ltab-post']);setSidebarActive(this)">
+      <span class="icon">✏️</span> Post Case Update
+    </button>
+    <button class="sidebar-link" onclick="doLogout()" style="color:#B91C1C;">
+      <span class="icon">🚪</span> Logout
+    </button>`;
+}
+
+function setSidebarActive(el) {
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// LOAD CLIENT BOOKINGS
+async function loadClientBookings() {
+  const el = document.getElementById('bookings-list');
+  try {
+    const { bookings } = await API.myBookings();
+    allBookings = bookings;
+
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat-card"><div class="s-num">${bookings.length}</div><div class="s-label">Total Bookings</div></div>
+      <div class="stat-card"><div class="s-num">${bookings.filter(b=>b.status==='confirmed').length}</div><div class="s-label">Confirmed</div></div>
+      <div class="stat-card"><div class="s-num">${bookings.filter(b=>b.status==='completed').length}</div><div class="s-label">Completed</div></div>
+      <div class="stat-card"><div class="s-num">₹${bookings.reduce((a,b)=>a+b.fee,0).toLocaleString()}</div><div class="s-label">Total Invested</div></div>`;
+
+    if (!bookings.length) {
+      el.innerHTML = `<div class="empty-state"><div class="e-icon">📋</div>
+        <p>No bookings yet.</p>
+        <a href="/pages/search.html" class="btn-primary" style="margin-top:1rem;display:inline-block;">Find a Lawyer</a></div>`;
+      return;
+    }
+    el.innerHTML = bookings.map(b => `
+      <div class="booking-item">
+        <div class="bi-icon">⚖️</div>
+        <div class="bi-info">
+          <div class="bi-name">${b.lawyerName}</div>
+          <div class="bi-meta">${b.caseType} &nbsp;·&nbsp; ${formatDate(b.scheduledDate)} at ${b.scheduledTime}</div>
+          <div class="bi-meta" style="margin-top:0.3rem;">Case # ${b.caseNumber} &nbsp;·&nbsp; Fee: ₹${b.fee.toLocaleString()}</div>
+          ${b.meetingLink ? `<a href="${b.meetingLink}" target="_blank" style="font-size:0.78rem;color:var(--burgundy);font-weight:600;margin-top:0.3rem;display:inline-block;">📹 Join Video Call</a>` : ''}
+        </div>
+        <div>${statusBadge(b.status)}</div>
+      </div>`).join('');
+  } catch(err) {
+    el.innerHTML = `<div class="empty-state"><div class="e-icon">⚠️</div><p>${err.message}</p></div>`;
+  }
+}
+
+// LOAD CLIENT CASE UPDATES
+async function loadMyUpdates() {
+  const el = document.getElementById('updates-list');
+  el.innerHTML = '<div class="spinner"></div>';
+  try {
+    const { updates } = await API.myUpdates();
+    if (!updates.length) {
+      el.innerHTML = `<div class="empty-state"><div class="e-icon">📡</div><p>No case updates yet. Updates will appear here once your lawyer posts them.</p></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="update-timeline">${updates.map(u=>`
+      <div class="ut-item ut-${u.status}">
+        <div class="ut-dot">${u.status==='done'?'✓':u.status==='active'?'●':''}</div>
+        <div>
+          <div class="ut-title">${u.title}</div>
+          <div class="ut-desc">${u.description}</div>
+          <div class="ut-time">Case #${u.caseNumber} · ${formatDate(u.createdAt)} · Stage: ${u.stage}</div>
+          ${u.nextHearing ? `<div style="font-size:0.78rem;color:var(--burgundy);font-weight:600;margin-top:0.2rem;">📅 Next Hearing: ${formatDate(u.nextHearing)}</div>` : ''}
+        </div>
+      </div>`).join('')}</div>`;
+  } catch(err) {
+    el.innerHTML = `<div class="empty-state"><p>${err.message}</p></div>`;
+  }
+}
+
+// LOAD LAWYER BOOKINGS
+async function loadLawyerBookings() {
+  const el = document.getElementById('lawyer-bookings-list');
+  try {
+    const { bookings } = await API.myBookings();
+    allBookings = bookings;
+
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat-card"><div class="s-num">${bookings.length}</div><div class="s-label">Total Clients</div></div>
+      <div class="stat-card"><div class="s-num">${bookings.filter(b=>b.status==='pending').length}</div><div class="s-label">Pending</div></div>
+      <div class="stat-card"><div class="s-num">${bookings.filter(b=>b.status==='confirmed').length}</div><div class="s-label">Confirmed</div></div>
+      <div class="stat-card"><div class="s-num">₹${bookings.reduce((a,b)=>a+(b.status!=='cancelled'?b.fee:0),0).toLocaleString()}</div><div class="s-label">Total Earned</div></div>`;
+
+    // Populate booking dropdown for case updates
+    const sel = document.getElementById('update-booking-id');
+    sel.innerHTML = '<option value="">— Select a booking —</option>' +
+      bookings.map(b=>`<option value="${b._id}">${b.caseNumber} — ${b.clientName} (${b.caseType})</option>`).join('');
+
+    if (!bookings.length) {
+      el.innerHTML = `<div class="empty-state"><div class="e-icon">📋</div><p>No client bookings yet. Your profile is live!</p></div>`;
+      return;
+    }
+    el.innerHTML = bookings.map(b => `
+      <div class="booking-item">
+        <div class="bi-icon">👤</div>
+        <div class="bi-info">
+          <div class="bi-name">${b.clientName}</div>
+          <div class="bi-meta">${b.caseType} &nbsp;·&nbsp; ${formatDate(b.scheduledDate)} at ${b.scheduledTime}</div>
+          <div class="bi-meta" style="margin-top:0.2rem;">Case # ${b.caseNumber} &nbsp;·&nbsp; Fee: ₹${b.fee.toLocaleString()}</div>
+          ${b.description ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem;font-style:italic;">"${b.description.slice(0,80)}${b.description.length>80?'...':''}"</div>` : ''}
+          ${b.meetingLink ? `<a href="${b.meetingLink}" target="_blank" style="font-size:0.78rem;color:var(--burgundy);font-weight:600;margin-top:0.3rem;display:inline-block;">📹 Join Video Call</a>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;align-items:flex-end;">
+          ${statusBadge(b.status)}
+          ${b.status==='pending' ? `<button class="btn-primary" style="font-size:0.72rem;padding:0.3rem 0.7rem;" onclick="updateStatus('${b._id}','confirmed')">Confirm</button>` : ''}
+          ${b.status==='confirmed' ? `<button class="btn-outline" style="font-size:0.72rem;padding:0.3rem 0.7rem;" onclick="updateStatus('${b._id}','completed')">Mark Done</button>` : ''}
+        </div>
+      </div>`).join('');
+  } catch(err) {
+    el.innerHTML = `<div class="empty-state"><p>${err.message}</p></div>`;
+  }
+}
+
+async function updateStatus(id, status) {
+  try {
+    await API.updateStatus(id, status);
+    showToast(`Booking marked as ${status}`);
+    loadLawyerBookings();
+  } catch(err) { showToast(err.message, 'error'); }
+}
+
+async function postCaseUpdate() {
+  const bookingId = document.getElementById('update-booking-id').value;
+  const title = document.getElementById('update-title').value;
+  const description = document.getElementById('update-desc').value;
+  const stage = document.getElementById('update-stage').value;
+  const status = document.getElementById('update-status').value;
+  const nextHearing = document.getElementById('update-hearing').value;
+
+  if (!bookingId || !title || !description) {
+    showToast('Please fill in all required fields', 'error'); return;
+  }
+  try {
+    await API.postUpdate({ bookingId, title, description, stage, status,
+      nextHearing: nextHearing || null });
+    showToast('Case update posted successfully!');
+    document.getElementById('update-title').value = '';
+    document.getElementById('update-desc').value = '';
+    document.getElementById('update-hearing').value = '';
+  } catch(err) { showToast(err.message, 'error'); }
+}
+
+// INIT
+function init() {
+  if (!user) { window.location.href = '/pages/login.html'; return; }
+
+  // Sidebar user info
+  document.getElementById('sb-avatar').textContent = initials(user.name);
+  document.getElementById('sb-name').textContent = user.name;
+  document.getElementById('sb-role').textContent = user.role === 'lawyer' ? '⚖ Advocate' : '👤 Client';
+  document.getElementById('dash-greeting').textContent = `Welcome, ${user.name.split(' ')[0]}!`;
+
+  if (user.role === 'lawyer') {
+    document.getElementById('lawyer-dash').style.display = 'block';
+    document.getElementById('client-dash').style.display = 'none';
+    document.getElementById('dash-sub').textContent = 'Manage your clients and case updates below.';
+    lawyerSidebar();
+    loadLawyerBookings();
+  } else {
+    clientSidebar();
+    loadClientBookings();
+  }
+}
+
+init();
+</script>
+</body>
+</html>

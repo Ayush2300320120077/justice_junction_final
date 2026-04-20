@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Find a Lawyer — Justice Junction 24/7</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.search-hero{background:var(--burgundy);padding:5rem 5vw 3rem;color:#fff;}
+.search-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:0.5rem;}
+.search-hero p{color:rgba(255,255,255,0.7);margin-bottom:2rem;}
+.search-bar{background:#fff;border-radius:12px;padding:1rem;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0.8rem;align-items:end;}
+.search-bar label{font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:0.3rem;}
+.search-bar input,.search-bar select{width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;color:var(--text);outline:none;font-family:'Nunito',sans-serif;}
+.search-bar input:focus,.search-bar select:focus{border-color:var(--burgundy);}
+.results-wrap{padding:2.5rem 5vw;}
+.results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.8rem;}
+.results-count{font-size:0.88rem;color:var(--text-muted);}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.lawyer-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;}
+.lawyer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.lc-top{padding:1.4rem;display:flex;gap:1rem;}
+.lc-avatar{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;flex-shrink:0;background:rgba(123,29,46,0.10);color:var(--burgundy);}
+.lc-info{}
+.lc-name{font-weight:700;font-size:0.95rem;margin-bottom:0.1rem;}
+.lc-spec{font-size:0.78rem;color:var(--text-muted);margin-bottom:0.4rem;}
+.lc-rating{display:flex;align-items:center;gap:0.3rem;font-size:0.78rem;font-weight:600;}
+.lc-location{font-size:0.75rem;color:var(--text-light);padding:0 1.4rem 0.6rem;display:flex;align-items:center;gap:0.3rem;}
+.lc-tags{display:flex;gap:0.4rem;flex-wrap:wrap;padding:0 1.4rem 0.8rem;}
+.lc-tag{padding:0.22rem 0.65rem;background:var(--cream);border:1px solid var(--border);border-radius:50px;font-size:0.71rem;color:var(--text-muted);}
+.lc-footer{padding:1rem 1.4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.lc-price .amount{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--burgundy);line-height:1;}
+.lc-price .unit{font-size:0.71rem;color:var(--text-muted);}
+.empty{text-align:center;padding:4rem;color:var(--text-muted);}
+.empty .e-icon{font-size:3rem;margin-bottom:1rem;}
+.pagination{display:flex;gap:0.5rem;justify-content:center;margin-top:2rem;}
+.page-btn{padding:0.4rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.85rem;transition:all 0.2s;}
+.page-btn.active,.page-btn:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy);}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><div class="logo-icon">⚖</div><div class="logo-text">Justice Junction<span>24/7</span></div></a>
+    <ul class="nav-links">
+      <li><a href="/pages/search.html">Find Lawyers</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions" id="nav-actions"></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="search-hero">
+    <div class="container" style="max-width:100%;padding:0;">
+      <h1>Find Your Lawyer</h1>
+      <p>Search from 2,400+ verified lawyers across India — with transparent pricing.</p>
+      <div class="search-bar">
+        <div>
+          <label>Practice Area</label>
+          <select id="f-specialization">
+            <option value="">All Areas</option>
+            <option>Criminal Defence</option><option>Family Law</option>
+            <option>Property Law</option><option>Corporate Law</option>
+            <option>Consumer Rights</option><option>Labour Law</option>
+            <option>Civil Disputes</option><option>Divorce</option>
+          </select>
+        </div>
+        <div>
+          <label>City</label>
+          <input type="text" id="f-city" placeholder="e.g. Delhi, Mumbai...">
+        </div>
+        <div>
+          <label>Max Fee (₹)</label>
+          <select id="f-maxfee">
+            <option value="">Any Price</option>
+            <option value="1000">Up to ₹1,000</option>
+            <option value="2500">Up to ₹2,500</option>
+            <option value="5000">Up to ₹5,000</option>
+            <option value="10000">Up to ₹10,000</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="doSearch()" style="padding:0.65rem 1.5rem;">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-wrap">
+    <div class="container" style="max-width:100%;padding:0;">
+      <div class="results-header">
+        <div class="results-count" id="results-count">Loading lawyers...</div>
+        <select id="f-sort" onchange="doSearch()" style="padding:0.45rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Nunito',sans-serif;font-size:0.85rem;outline:none;">
+          <option value="rating">Sort: Top Rated</option>
+          <option value="price_low">Price: Low to High</option>
+          <option value="price_high">Price: High to Low</option>
+          <option value="experience">Most Experienced</option>
+        </select>
+      </div>
+      <div class="results-grid" id="lawyers-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+let currentPage = 1;
+const colors = ['#7B1D2E','#2D7A4F','#C9943A','#1D4ED8','#991B1B','#5B21B6'];
+
+function initNav() {
+  const user = getUser();
+  const el = document.getElementById('nav-actions');
+  if (user) {
+    el.innerHTML = `<span style="font-size:0.85rem;font-weight:600;color:var(--text-muted);">Hi, ${user.name.split(' ')[0]}</span>
+      <a href="/pages/dashboard.html" class="btn-primary">Dashboard</a>`;
+  } else {
+    el.innerHTML = `<a href="/pages/login.html" class="btn-outline">Login</a>
+      <a href="/pages/login.html" class="btn-primary">Register</a>`;
+  }
+}
+
+function avatarColor(name) {
+  let h = 0; for (let c of name) h += c.charCodeAt(0);
+  return colors[h % colors.length];
+}
+
+function initials(name) {
+  return name.split(' ').slice(0,2).map(p=>p[0]).join('').toUpperCase();
+}
+
+function starStr(rating) {
+  const full = Math.round(rating);
+  return '★'.repeat(full) + '☆'.repeat(5 - full);
+}
+
+function levelBadge(level) {
+  const map = { senior:'badge-senior', mid:'badge-mid', junior:'badge-junior' };
+  const label = level.charAt(0).toUpperCase() + level.slice(1);
+  return `<span class="badge ${map[level]}">${label}</span>`;
+}
+
+function lawyerCard(l) {
+  const color = avatarColor(l.name);
+  return `<div class="lawyer-card" onclick="bookLawyer('${l._id}','${l.name}',${l.consultationFee})">
+    <div class="lc-top">
+      <div class="lc-avatar" style="background:${color}22;color:${color};">${initials(l.name)}</div>
+      <div class="lc-info">
+        <div class="lc-name">${l.name}</div>
+        <div class="lc-spec">${(l.specializations||[]).slice(0,2).join(' · ')}</div>
+        <div class="lc-rating"><span class="stars">${starStr(l.averageRating||0)}</span>
+          <span>${(l.averageRating||0).toFixed(1)}</span>
+          <span style="color:var(--text-light);font-weight:400;">(${l.totalReviews||0})</span>
+          ${levelBadge(l.experienceLevel||'junior')}
+        </div>
+      </div>
+    </div>
+    <div class="lc-location">📍 ${l.city}, ${l.state} &nbsp;·&nbsp; ${l.experience} yrs experience</div>
+    <div class="lc-tags">${(l.specializations||[]).slice(0,3).map(s=>`<span class="lc-tag">${s}</span>`).join('')}</div>
+    <div class="lc-footer">
+      <div class="lc-price"><div class="amount">₹${(l.consultationFee||0).toLocaleString()}</div><div class="unit">per consultation</div></div>
+      <button class="btn-primary" style="font-size:0.8rem;padding:0.45rem 1rem;">Book Now</button>
+    </div>
+  </div>`;
+}
+
+async function doSearch(page = 1) {
+  currentPage = page;
+  const params = {
+    page,
+    sort: document.getElementById('f-sort').value,
+    specialization: document.getElementById('f-specialization').value,
+    city: document.getElementById('f-city').value,
+    maxFee: document.getElementById('f-maxfee').value
+  };
+  Object.keys(params).forEach(k => { if (!params[k]) delete params[k]; });
+
+  document.getElementById('lawyers-grid').innerHTML = '<div class="spinner"></div>';
+  try {
+    const { lawyers, total, pages } = await API.getLawyers(params);
+    document.getElementById('results-count').textContent =
+      `${total} lawyer${total !== 1 ? 's' : ''} found`;
+
+    if (!lawyers.length) {
+      document.getElementById('lawyers-grid').innerHTML =
+        `<div class="empty" style="grid-column:1/-1;">
+          <div class="e-icon">🔍</div>
+          <p>No lawyers found. Try different filters.</p>
+          <button class="btn-outline" style="margin-top:1rem;" onclick="seedAndRefresh()">Load Demo Lawyers</button>
+        </div>`;
+    } else {
+      document.getElementById('lawyers-grid').innerHTML = lawyers.map(lawyerCard).join('');
+    }
+
+    const pag = document.getElementById('pagination');
+    pag.innerHTML = '';
+    for (let i = 1; i <= pages; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'page-btn' + (i === page ? ' active' : '');
+      btn.textContent = i;
+      btn.onclick = () => doSearch(i);
+      pag.appendChild(btn);
+    }
+  } catch (err) {
+    document.getElementById('lawyers-grid').innerHTML =
+      `<div class="empty" style="grid-column:1/-1;">
+        <div class="e-icon">⚠️</div>
+        <p>${err.message}</p>
+        <button class="btn-outline" style="margin-top:1rem;" onclick="seedAndRefresh()">Load Demo Lawyers</button>
+      </div>`;
+  }
+}
+
+async function seedAndRefresh() {
+  try {
+    await API.seedDemo();
+    doSearch();
+  } catch(e) { alert(e.message); }
+}
+
+function bookLawyer(id, name, fee) {
+  const user = getUser();
+  if (!user) { window.location.href = '/pages/login.html'; return; }
+  const params = new URLSearchParams({ lawyerId: id, lawyerName: name, fee });
+  window.location.href = '/pages/book.html?' + params;
+}
+
+// Check for URL params
+window.onload = () => {
+  initNav();
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('city')) document.getElementById('f-city').value = params.get('city');
+  if (params.get('specialization')) document.getElementById('f-specialization').value = params.get('specialization');
+  doSearch();
+};
+</script>
+</body>
+</html>
